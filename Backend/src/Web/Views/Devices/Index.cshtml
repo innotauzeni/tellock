@@ -1,0 +1,110 @@
+@model List<Web.Models.DeviceListViewModel>
+@{
+    ViewData["Title"] = "Devices";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2>Devices</h2>
+</div>
+
+<div class="card mb-4">
+    <div class="card-body">
+        <form method="get" class="row g-3">
+            <div class="col-md-4">
+                <input type="text" name="search" class="form-control" placeholder="Search..." value="@ViewBag.Search" />
+            </div>
+            <div class="col-md-2">
+                <select name="status" class="form-select">
+                    <option value="">All Status</option>
+                    <option value="Active" selected="@(ViewBag.Status == "Active")">Active</option>
+                    <option value="Locked" selected="@(ViewBag.Status == "Locked")">Locked</option>
+                    <option value="Suspended" selected="@(ViewBag.Status == "Suspended")">Suspended</option>
+                </select>
+            </div>
+            <div class="col-md-2">
+                <select name="locked" class="form-select">
+                    <option value="">All Devices</option>
+                    <option value="true" selected="@(ViewBag.Locked == true)">Locked Only</option>
+                    <option value="false" selected="@(ViewBag.Locked == false)">Unlocked Only</option>
+                </select>
+            </div>
+            <div class="col-md-2">
+                <button type="submit" class="btn btn-secondary w-100">Filter</button>
+            </div>
+            <div class="col-md-2">
+                <a asp-action="Index" class="btn btn-outline-secondary w-100">Clear</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-hover">
+                <thead>
+                    <tr>
+                        <th>Model</th>
+                        <th>IMEI</th>
+                        <th>Customer</th>
+                        <th>Status</th>
+                        <th>Locked</th>
+                        <th>Last Check-In</th>
+                        <th>Overdue</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var device in Model)
+                    {
+                        <tr class="@(device.HasOverduePayments ? "table-warning" : "")">
+                            <td>@device.Model</td>
+                            <td><small>@device.IMEI</small></td>
+                            <td>@device.CustomerName</td>
+                            <td><span class="badge bg-info">@device.Status</span></td>
+                            <td>
+                                @if (device.IsLocked)
+                                {
+                                    <span class="badge bg-danger">Locked</span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-success">Unlocked</span>
+                                }
+                            </td>
+                            <td>
+                                @if (device.LastCheckIn.HasValue)
+                                {
+                                    <span>@device.LastCheckIn.Value.ToString("MMM dd, HH:mm")</span>
+                                }
+                                else
+                                {
+                                    <span class="text-muted">Never</span>
+                                }
+                            </td>
+                            <td>
+                                @if (device.HasOverduePayments)
+                                {
+                                    <span class="badge bg-danger">@device.DaysOverdue days</span>
+                                }
+                                else
+                                {
+                                    <span class="text-muted">-</span>
+                                }
+                            </td>
+                            <td>
+                                <a asp-action="Details" asp-route-id="@device.Id" class="btn btn-sm btn-info">View</a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+        @if (!Model.Any())
+        {
+            <div class="text-center py-4">
+                <p class="text-muted">No devices found</p>
+            </div>
+        }
+    </div>
+</div>

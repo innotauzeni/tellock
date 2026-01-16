@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">LockP</string>
+    <string name="splash_tagline">Secure Device Financing</string>
+    <string name="version_info">Version 1.0.0</string>
+</resources>

@@ -1,0 +1,69 @@
+{
+  "deviceId": "TEST_DEVICE_001",
+  "customerId": "CUST_001",
+  "customerName": "John Doe",
+  "phoneModel": "Samsung Galaxy A14",
+  "phonePrice": 5000.00,
+  "downPayment": 500.00,
+  "totalAmount": 4500.00,
+  "installmentAmount": 500.00,
+  "numberOfPayments": 9,
+  "startDate": "2026-01-15",
+  "payments": [
+    {
+      "paymentNumber": 1,
+      "dueDate": "2026-02-15",
+      "amount": 500.00,
+      "status": "paid",
+      "paidDate": "2026-02-14"
+    },
+    {
+      "paymentNumber": 2,
+      "dueDate": "2026-03-15",
+      "amount": 500.00,
+      "status": "pending"
+    },
+    {
+      "paymentNumber": 3,
+      "dueDate": "2026-04-15",
+      "amount": 500.00,
+      "status": "pending"
+    },
+    {
+      "paymentNumber": 4,
+      "dueDate": "2026-05-15",
+      "amount": 500.00,
+      "status": "pending"
+    },
+    {
+      "paymentNumber": 5,
+      "dueDate": "2026-06-15",
+      "amount": 500.00,
+      "status": "pending"
+    },
+    {
+      "paymentNumber": 6,
+      "dueDate": "2026-07-15",
+      "amount": 500.00,
+      "status": "pending"
+    },
+    {
+      "paymentNumber": 7,
+      "dueDate": "2026-08-15",
+      "amount": 500.00,
+      "status": "pending"
+    },
+    {
+      "paymentNumber": 8,
+      "dueDate": "2026-09-15",
+      "amount": 500.00,
+      "status": "pending"
+    },
+    {
+      "paymentNumber": 9,
+      "dueDate": "2026-10-15",
+      "amount": 500.00,
+      "status": "pending"
+    }
+  ]
+}

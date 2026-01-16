@@ -1,0 +1,90 @@
+@model Web.Models.CreatePaymentPlanViewModel
+@{
+    ViewData["Title"] = "Create Payment Plan";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2>Create Payment Plan for @Model.CustomerName</h2>
+    <a asp-action="Details" asp-route-id="@Model.CustomerId" class="btn btn-secondary">Back</a>
+</div>
+
+<div class="row">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-body">
+                <form asp-action="CreatePaymentPlan" method="post">
+                    <input type="hidden" asp-for="CustomerId" />
+                    <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+
+                    <div class="mb-3">
+                        <label asp-for="DeviceId" class="form-label"></label>
+                        <select asp-for="DeviceId" class="form-select">
+                            <option value="">-- Select Device --</option>
+                            @foreach (var device in Model.AvailableDevices)
+                            {
+                                <option value="@device.Id">@device.Model (@device.IMEI)</option>
+                            }
+                        </select>
+                        <span asp-validation-for="DeviceId" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="PhoneModel" class="form-label"></label>
+                        <input asp-for="PhoneModel" class="form-control" />
+                        <span asp-validation-for="PhoneModel" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="TotalAmount" class="form-label"></label>
+                        <input asp-for="TotalAmount" class="form-control" type="number" step="0.01" />
+                        <span asp-validation-for="TotalAmount" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="DepositAmount" class="form-label"></label>
+                        <input asp-for="DepositAmount" class="form-control" type="number" step="0.01" />
+                        <span asp-validation-for="DepositAmount" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="DurationWeeks" class="form-label"></label>
+                        <input asp-for="DurationWeeks" class="form-control" type="number" />
+                        <span asp-validation-for="DurationWeeks" class="text-danger"></span>
+                        <small class="form-text text-muted">Number of weeks to pay remaining amount</small>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="GracePeriodHours" class="form-label"></label>
+                        <input asp-for="GracePeriodHours" class="form-control" type="number" />
+                        <span asp-validation-for="GracePeriodHours" class="text-danger"></span>
+                        <small class="form-text text-muted">Hours after due date before auto-lock</small>
+                    </div>
+
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-primary">Create Payment Plan</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-header">
+                <h6>Example Calculation</h6>
+            </div>
+            <div class="card-body">
+                <p><strong>Phone Price:</strong> $800</p>
+                <p><strong>Deposit:</strong> $400</p>
+                <p><strong>Remaining:</strong> $400</p>
+                <p><strong>Duration:</strong> 9 weeks</p>
+                <hr>
+                <p><strong>Weekly Payment:</strong> $44.44</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

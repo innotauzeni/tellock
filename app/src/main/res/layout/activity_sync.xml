@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:padding="16dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Data Sync"
+            android:textSize="28sp"
+            android:textStyle="bold"
+            android:layout_marginBottom="24dp"/>
+
+        <!-- Online Status -->
+        <TextView
+            android:id="@+id/tv_online_status"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="📶 Online"
+            android:textSize="18sp"
+            android:textStyle="bold"
+            android:padding="12dp"
+            android:background="#E8F5E9"
+            android:layout_marginBottom="16dp"/>
+
+        <!-- Sync Status -->
+        <TextView
+            android:id="@+id/tv_sync_status"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="✅ All data synced"
+            android:textSize="16sp"
+            android:padding="12dp"
+            android:background="#FFF9C4"
+            android:layout_marginBottom="16dp"/>
+
+        <!-- Last Sync Time -->
+        <TextView
+            android:id="@+id/tv_last_sync"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Last Sync: Never"
+            android:textSize="14sp"
+            android:layout_marginBottom="8dp"/>
+
+        <!-- Pending Data -->
+        <TextView
+            android:id="@+id/tv_pending_data"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Pending Data:\n• Check-ins: 0\n• Commands: 0"
+            android:textSize="14sp"
+            android:padding="12dp"
+            android:background="#F5F5F5"
+            android:layout_marginBottom="24dp"/>
+
+        <!-- Sync Button -->
+        <Button
+            android:id="@+id/btn_sync"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Sync Now"
+            android:textSize="16sp"
+            android:padding="16dp"
+            android:layout_marginBottom="12dp"/>
+
+        <!-- Export Button -->
+        <Button
+            android:id="@+id/btn_export"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Export Data to File"
+            android:textSize="16sp"
+            android:padding="16dp"
+            android:backgroundTint="#FF9800"
+            android:layout_marginBottom="12dp"/>
+
+        <!-- Refresh Button -->
+        <Button
+            android:id="@+id/btn_refresh"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Refresh Status"
+            android:textSize="16sp"
+            android:padding="16dp"
+            android:backgroundTint="#9E9E9E"/>
+
+        <!-- Info Text -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="ℹ️ Offline Mode\n\nWhen offline, all data is saved locally and will automatically sync when internet connection is restored.\n\nYou can export data to a text file for manual transfer if needed."
+            android:textSize="12sp"
+            android:padding="12dp"
+            android:background="#E3F2FD"
+            android:layout_marginTop="24dp"/>
+
+    </LinearLayout>
+
+</ScrollView>

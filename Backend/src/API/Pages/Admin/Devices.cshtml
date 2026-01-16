@@ -1,0 +1,104 @@
+@page
+@model Backend.Pages.Admin.DevicesModel
+@{
+    ViewData["Title"] = "Devices";
+}
+
+<div class="card">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+        <h1 class="card-title">Devices</h1>
+        <a href="/Admin/Devices/Create" class="btn btn-primary">+ Add Device</a>
+    </div>
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success">@TempData["Success"]</div>
+    }
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger">@TempData["Error"]</div>
+    }
+
+    <table>
+        <thead>
+            <tr>
+                <th>IMEI</th>
+                <th>Model</th>
+                <th>Customer</th>
+                <th>Status</th>
+                <th>Lock Status</th>
+                <th>Last Check-in</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var device in Model.Devices)
+            {
+                <tr>
+                    <td>@device.IMEI</td>
+                    <td>@device.Model</td>
+                    <td>@device.CustomerName</td>
+                    <td>
+                        @if (device.Status == "Active")
+                        {
+                            <span class="badge badge-success">Active</span>
+                        }
+                        else if (device.Status == "Locked")
+                        {
+                            <span class="badge badge-danger">Locked</span>
+                        }
+                        else
+                        {
+                            <span class="badge badge-info">@device.Status</span>
+                        }
+                    </td>
+                    <td>
+                        @if (device.IsLocked)
+                        {
+                            <span class="badge badge-danger">🔒 Locked</span>
+                        }
+                        else
+                        {
+                            <span class="badge badge-success">🔓 Unlocked</span>
+                        }
+                    </td>
+                    <td>
+                        @if (device.LastCheckIn.HasValue)
+                        {
+                            var minutesAgo = (DateTime.UtcNow - device.LastCheckIn.Value).TotalMinutes;
+                            if (minutesAgo < 60)
+                            {
+                                <span>@((int)minutesAgo) min ago</span>
+                            }
+                            else
+                            {
+                                <span>@device.LastCheckIn.Value.ToString("MMM dd, HH:mm")</span>
+                            }
+                        }
+                        else
+                        {
+                            <span class="badge badge-warning">Never</span>
+                        }
+                    </td>
+                    <td>
+                        <a href="/Admin/Devices/Details?id=@device.Id" class="btn btn-primary">View</a>
+                        @if (device.IsLocked)
+                        {
+                            <form method="post" asp-page-handler="Unlock" style="display:inline;">
+                                <input type="hidden" name="deviceId" value="@device.Id" />
+                                <button type="submit" class="btn btn-success">Unlock</button>
+                            </form>
+                        }
+                        else
+                        {
+                            <form method="post" asp-page-handler="Lock" style="display:inline;">
+                                <input type="hidden" name="deviceId" value="@device.Id" />
+                                <button type="submit" class="btn btn-danger">Lock</button>
+                            </form>
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

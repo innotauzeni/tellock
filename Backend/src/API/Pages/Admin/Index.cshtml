@@ -1,0 +1,126 @@
+@page
+@model Backend.Pages.Admin.IndexModel
+@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<h1>Admin Dashboard</h1>
+
+<div class="stats-grid">
+    <div class="stat-card">
+        <div class="stat-value">@Model.TotalDevices</div>
+        <div class="stat-label">Total Devices</div>
+    </div>
+    
+    <div class="stat-card">
+        <div class="stat-value">@Model.ActiveDevices</div>
+        <div class="stat-label">Active Devices</div>
+    </div>
+    
+    <div class="stat-card">
+        <div class="stat-value">@Model.LockedDevices</div>
+        <div class="stat-label">Locked Devices</div>
+    </div>
+    
+    <div class="stat-card">
+        <div class="stat-value">@Model.OverduePayments</div>
+        <div class="stat-label">Overdue Payments</div>
+    </div>
+</div>
+
+<!-- Overdue Devices Alert -->
+@if (Model.OverdueDevices.Any())
+{
+    <div class="card">
+        <h2 class="card-title">⚠️ Devices with Overdue Payments</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Customer</th>
+                    <th>Phone Model</th>
+                    <th>Amount Overdue</th>
+                    <th>Days Overdue</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var device in Model.OverdueDevices)
+                {
+                    <tr>
+                        <td>@device.CustomerName</td>
+                        <td>@device.PhoneModel</td>
+                        <td>$@device.OverdueAmount</td>
+                        <td>@device.DaysOverdue days</td>
+                        <td>
+                            @if (device.IsLocked)
+                            {
+                                <span class="badge badge-danger">🔒 Locked</span>
+                            }
+                            else
+                            {
+                                <span class="badge badge-warning">⚠️ Unlocked</span>
+                            }
+                        </td>
+                        <td>
+                            @if (!device.IsLocked)
+                            {
+                                <form method="post" asp-page-handler="LockDevice" style="display:inline;">
+                                    <input type="hidden" name="deviceId" value="@device.DeviceId" />
+                                    <button type="submit" class="btn btn-danger">Lock Now</button>
+                                </form>
+                            }
+                            else
+                            {
+                                <form method="post" asp-page-handler="UnlockDevice" style="display:inline;">
+                                    <input type="hidden" name="deviceId" value="@device.DeviceId" />
+                                    <button type="submit" class="btn btn-success">Unlock</button>
+                                </form>
+                            }
+                            <a href="/Admin/Devices/Details?id=@device.DeviceId" class="btn btn-primary">View</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}
+
+<!-- Recent Activity -->
+<div class="card">
+    <h2 class="card-title">Recent Activity</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Time</th>
+                <th>Device</th>
+                <th>Event</th>
+                <th>Details</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var activity in Model.RecentActivity)
+            {
+                <tr>
+                    <td>@activity.Timestamp.ToString("MMM dd, HH:mm")</td>
+                    <td>@activity.DeviceModel</td>
+                    <td>
+                        @if (activity.EventType == "Locked")
+                        {
+                            <span class="badge badge-danger">🔒 Locked</span>
+                        }
+                        else if (activity.EventType == "Unlocked")
+                        {
+                            <span class="badge badge-success">🔓 Unlocked</span>
+                        }
+                        else
+                        {
+                            <span class="badge badge-info">@activity.EventType</span>
+                        }
+                    </td>
+                    <td>@activity.Reason</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

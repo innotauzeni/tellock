@@ -1,0 +1,93 @@
+@model List<Web.Models.PhoneViewModel>
+@{
+    ViewData["Title"] = "Phones";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2>Phones</h2>
+    <a asp-action="Register" class="btn btn-primary">
+        <i class="bi bi-plus-circle"></i> Register Phone
+    </a>
+</div>
+
+<div class="card mb-4">
+    <div class="card-body">
+        <form method="get" class="row g-3">
+            <div class="col-md-6">
+                <input type="text" name="search" class="form-control" placeholder="Search by model, manufacturer, IMEI..." value="@ViewBag.Search" />
+            </div>
+            <div class="col-md-2">
+                <button type="submit" class="btn btn-secondary w-100">Search</button>
+            </div>
+            <div class="col-md-2">
+                <a asp-action="Index" class="btn btn-outline-secondary w-100">Clear</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-hover">
+                <thead>
+                    <tr>
+                        <th>Model</th>
+                        <th>Manufacturer</th>
+                        <th>IMEI</th>
+                        <th>Customer</th>
+                        <th>Status</th>
+                        <th>Locked</th>
+                        <th>Registered</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var phone in Model)
+                    {
+                        <tr>
+                            <td>@phone.Model</td>
+                            <td>@phone.Manufacturer</td>
+                            <td><small>@phone.IMEI</small></td>
+                            <td>
+                                @if (phone.HasCustomer)
+                                {
+                                    <span>@phone.CustomerName</span>
+                                }
+                                else
+                                {
+                                    <span class="text-muted">Unassigned</span>
+                                }
+                            </td>
+                            <td><span class="badge bg-info">@phone.Status</span></td>
+                            <td>
+                                @if (phone.IsLocked)
+                                {
+                                    <span class="badge bg-danger">Locked</span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-success">Unlocked</span>
+                                }
+                            </td>
+                            <td>@phone.RegisteredAt.ToString("MMM dd, yyyy")</td>
+                            <td>
+                                <a asp-action="Details" asp-route-id="@phone.Id" class="btn btn-sm btn-info">View</a>
+                                @if (!phone.HasCustomer)
+                                {
+                                    <a asp-action="AssignCustomer" asp-route-id="@phone.Id" class="btn btn-sm btn-primary">Assign</a>
+                                }
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+        @if (!Model.Any())
+        {
+            <div class="text-center py-4">
+                <p class="text-muted">No phones found</p>
+            </div>
+        }
+    </div>
+</div>

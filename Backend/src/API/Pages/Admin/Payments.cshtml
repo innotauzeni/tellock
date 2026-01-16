@@ -1,0 +1,111 @@
+@page
+@model Backend.Pages.Admin.PaymentsModel
+@{
+    ViewData["Title"] = "Payments";
+}
+
+<div class="card">
+    <h1 class="card-title">Payment Management</h1>
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success">@TempData["Success"]</div>
+    }
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger">@TempData["Error"]</div>
+    }
+
+    <h3>Pending Payments</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>Customer</th>
+                <th>Phone Model</th>
+                <th>Week #</th>
+                <th>Amount</th>
+                <th>Due Date</th>
+                <th>Status</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var payment in Model.PendingPayments)
+            {
+                <tr>
+                    <td>@payment.CustomerName</td>
+                    <td>@payment.PhoneModel</td>
+                    <td>Week @payment.WeekNumber</td>
+                    <td>$@payment.Amount</td>
+                    <td>@payment.DueDate.ToString("MMM dd, yyyy")</td>
+                    <td>
+                        @if (payment.Status == "Overdue")
+                        {
+                            <span class="badge badge-danger">Overdue</span>
+                        }
+                        else
+                        {
+                            <span class="badge badge-warning">Pending</span>
+                        }
+                    </td>
+                    <td>
+                        <button type="button" class="btn btn-success" onclick="confirmPayment('@payment.Id', '@payment.CustomerName', @payment.Amount)">
+                            Confirm Payment
+                        </button>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+<!-- Payment Confirmation Modal -->
+<div id="paymentModal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.5); z-index:1000;">
+    <div style="background:white; max-width:500px; margin:100px auto; padding:2rem; border-radius:8px;">
+        <h2>Confirm Payment</h2>
+        <form method="post" asp-page-handler="ConfirmPayment">
+            <input type="hidden" id="paymentId" name="paymentId" />
+            
+            <div class="form-group">
+                <label>Customer:</label>
+                <div id="customerName" style="font-weight:bold;"></div>
+            </div>
+
+            <div class="form-group">
+                <label>Amount:</label>
+                <div id="paymentAmount" style="font-weight:bold; font-size:1.5rem; color:#4CAF50;"></div>
+            </div>
+
+            <div class="form-group">
+                <label for="transactionRef">Transaction Reference:</label>
+                <input type="text" id="transactionRef" name="transactionRef" class="form-control" required />
+            </div>
+
+            <div class="form-group">
+                <label for="paymentMethod">Payment Method:</label>
+                <select id="paymentMethod" name="paymentMethod" class="form-control" required>
+                    <option value="Cash">Cash</option>
+                    <option value="Mobile Money">Mobile Money</option>
+                    <option value="Bank Transfer">Bank Transfer</option>
+                    <option value="Card">Card</option>
+                </select>
+            </div>
+
+            <button type="submit" class="btn btn-success">Confirm Payment</button>
+            <button type="button" class="btn btn-primary" onclick="closeModal()">Cancel</button>
+        </form>
+    </div>
+</div>
+
+<script>
+    function confirmPayment(id, customerName, amount) {
+        document.getElementById('paymentId').value = id;
+        document.getElementById('customerName').textContent = customerName;
+        document.getElementById('paymentAmount').textContent = '$' + amount.toFixed(2);
+        document.getElementById('paymentModal').style.display = 'block';
+    }
+
+    function closeModal() {
+        document.getElementById('paymentModal').style.display = 'none';
+    }
+</script>

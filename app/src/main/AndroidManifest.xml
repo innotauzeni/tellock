@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- Permissions -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.READ_PHONE_STATE" />
+    <uses-permission android:name="android.permission.CALL_PHONE" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+
+    <application
+        android:allowBackup="false"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="@xml/backup_rules"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.LockP"
+        android:networkSecurityConfig="@xml/network_security_config"
+        tools:targetApi="31">
+
+        <!-- Main Activity (Splash Screen) - Not launcher, only used internally -->
+        <activity
+            android:name=".MainActivity"
+            android:exported="false"
+            android:label="@string/app_name"
+            android:theme="@style/SplashTheme" />
+
+        <!-- Enrollment Activity -->
+        <activity
+            android:name=".ui.EnrollmentActivity"
+            android:exported="false"
+            android:label="@string/app_name"
+            android:theme="@style/Theme.LockP" />
+
+        <!-- Dashboard Activity -->
+        <activity
+            android:name=".ui.DashboardActivity"
+            android:exported="false"
+            android:label="Dashboard"
+            android:theme="@style/Theme.LockP" />
+
+        <!-- Payment Schedule Activity -->
+        <activity
+            android:name=".ui.PaymentScheduleActivity"
+            android:exported="false"
+            android:label="Payment Schedule"
+            android:theme="@style/Theme.LockP" />
+
+        <!-- Sync Activity -->
+        <activity
+            android:name=".ui.SyncActivity"
+            android:exported="false"
+            android:label="Data Sync"
+            android:theme="@style/Theme.LockP" />
+
+        <!-- Showcase Activity -->
+        <activity
+            android:name=".ui.ShowcaseActivity"
+            android:exported="true"
+            android:label="Showcase Mode"
+            android:theme="@style/Theme.LockP">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- Lock Screen Activity -->
+        <activity
+            android:name=".ui.LockScreenActivity"
+            android:exported="false"
+            android:launchMode="singleTask"
+            android:lockTaskMode="if_whitelisted"
+            android:excludeFromRecents="true"
+            android:theme="@style/Theme.LockP" />
+
+        <!-- Manual Unlock Activity -->
+        <activity
+            android:name=".ui.ManualUnlockActivity"
+            android:exported="false"
+            android:label="Manual Unlock"
+            android:theme="@style/Theme.LockP" />
+
+        <!-- Device Owner Receiver -->
+        <receiver
+            android:name=".admin.DeviceOwnerReceiver"
+            android:exported="true"
+            android:permission="android.permission.BIND_DEVICE_ADMIN">
+            <meta-data
+                android:name="android.app.device_admin"
+                android:resource="@xml/device_admin" />
+            <intent-filter>
+                <action android:name="android.app.action.DEVICE_ADMIN_ENABLED" />
+                <action android:name="android.app.action.PROFILE_PROVISIONING_COMPLETE" />
+            </intent-filter>
+        </receiver>
+
+        <!-- Boot Receiver -->
+        <receiver
+            android:name=".admin.BootReceiver"
+            android:exported="true"
+            android:enabled="true">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.QUICKBOOT_POWERON" />
+            </intent-filter>
+        </receiver>
+
+        <!-- Check-In Service -->
+        <service
+            android:name=".service.CheckInService"
+            android:exported="false" />
+
+        <!-- Auto Lock Service - Checks payment dates automatically -->
+        <service
+            android:name=".service.AutoLockService"
+            android:exported="false" />
+
+    </application>
+
+</manifest>

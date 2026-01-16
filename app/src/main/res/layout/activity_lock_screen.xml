@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#1a1a1a"
+    android:gravity="center">
+
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_centerInParent="true"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:padding="24dp">
+
+        <!-- Lock Icon -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="🔒"
+            android:textSize="64sp"
+            android:layout_marginBottom="16dp"/>
+
+        <!-- Title -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Device Locked"
+            android:textSize="28sp"
+            android:textStyle="bold"
+            android:textColor="#ffffff"
+            android:layout_marginBottom="8dp"/>
+
+        <!-- Message -->
+        <TextView
+            android:id="@+id/tv_message"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Payment Required"
+            android:textSize="18sp"
+            android:textColor="#ffffff"
+            android:gravity="center"
+            android:layout_marginBottom="24dp"/>
+
+        <!-- Amount Due (Prominent) -->
+        <TextView
+            android:id="@+id/tv_amount_due"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Amount Due: $44.44"
+            android:textSize="28sp"
+            android:textStyle="bold"
+            android:textColor="#FF5252"
+            android:gravity="center"
+            android:layout_marginBottom="8dp"/>
+
+        <!-- Due Date -->
+        <TextView
+            android:id="@+id/tv_due_date"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Due: Contact Support"
+            android:textSize="16sp"
+            android:textColor="#cccccc"
+            android:gravity="center"
+            android:layout_marginBottom="48dp"/>
+
+        <!-- Pay Now Button (Primary - Large) -->
+        <Button
+            android:id="@+id/btn_pay_now"
+            android:layout_width="280dp"
+            android:layout_height="wrap_content"
+            android:text="💳 PAY NOW"
+            android:textSize="20sp"
+            android:textStyle="bold"
+            android:padding="20dp"
+            android:layout_marginBottom="16dp"
+            android:backgroundTint="#4CAF50"/>
+
+        <!-- Call Support Button -->
+        <Button
+            android:id="@+id/btn_call_support"
+            android:layout_width="280dp"
+            android:layout_height="wrap_content"
+            android:text="📞 Call Support"
+            android:textSize="18sp"
+            android:padding="16dp"
+            android:layout_marginBottom="16dp"
+            android:backgroundTint="#2196F3"/>
+
+        <!-- Emergency Call Button -->
+        <Button
+            android:id="@+id/btn_emergency"
+            android:layout_width="280dp"
+            android:layout_height="wrap_content"
+            android:text="🚨 Emergency Call"
+            android:textSize="18sp"
+            android:padding="16dp"
+            android:backgroundTint="#F44336"/>
+
+        <!-- Hidden Manual Unlock Button (for shop staff) -->
+        <Button
+            android:id="@+id/btn_manual_unlock"
+            android:layout_width="280dp"
+            android:layout_height="wrap_content"
+            android:text="🔓 Manual Unlock"
+            android:textSize="16sp"
+            android:padding="16dp"
+            android:layout_marginTop="32dp"
+            android:backgroundTint="#FF9800"
+            android:visibility="gone"/>
+
+    </LinearLayout>
+
+</RelativeLayout>

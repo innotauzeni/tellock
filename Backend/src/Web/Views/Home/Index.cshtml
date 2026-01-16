@@ -1,0 +1,228 @@
+@model Web.Models.DashboardViewModel
+@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2><i class="bi bi-speedometer2"></i> Dashboard</h2>
+    <div>
+        <span class="text-muted">Last updated: @DateTime.Now.ToString("MMM dd, yyyy HH:mm")</span>
+    </div>
+</div>
+
+<!-- Stats Cards Row 1 -->
+<div class="row g-4 mb-4">
+    <div class="col-md-3">
+        <div class="stat-card primary">
+            <div class="stat-icon">
+                <i class="bi bi-tablet"></i>
+            </div>
+            <div class="stat-value">@Model.TotalDevices</div>
+            <div class="stat-label">Total Devices</div>
+            <div class="stat-change text-success">
+                <i class="bi bi-arrow-up"></i> @Model.ActiveDevices Active
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-3">
+        <div class="stat-card success">
+            <div class="stat-icon">
+                <i class="bi bi-people"></i>
+            </div>
+            <div class="stat-value">@Model.TotalCustomers</div>
+            <div class="stat-label">Total Customers</div>
+            <div class="stat-change text-success">
+                <i class="bi bi-check-circle"></i> @Model.ActiveCustomers Active
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-3">
+        <div class="stat-card danger">
+            <div class="stat-icon">
+                <i class="bi bi-lock"></i>
+            </div>
+            <div class="stat-value">@Model.LockedDevices</div>
+            <div class="stat-label">Locked Devices</div>
+            <div class="stat-change text-danger">
+                <i class="bi bi-exclamation-triangle"></i> @Model.OverduePayments Overdue
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-3">
+        <div class="stat-card warning">
+            <div class="stat-icon">
+                <i class="bi bi-currency-dollar"></i>
+            </div>
+            <div class="stat-value">$@Model.OverdueAmount.ToString("N2")</div>
+            <div class="stat-label">Overdue Amount</div>
+            <div class="stat-change text-warning">
+                <i class="bi bi-clock"></i> @Model.PendingPayments Pending
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Stats Cards Row 2 -->
+<div class="row g-4 mb-4">
+    <div class="col-md-4">
+        <div class="stat-card primary">
+            <div class="stat-icon">
+                <i class="bi bi-cash-stack"></i>
+            </div>
+            <div class="stat-value">$@Model.TotalRevenue.ToString("N2")</div>
+            <div class="stat-label">Total Revenue</div>
+        </div>
+    </div>
+    
+    <div class="col-md-4">
+        <div class="stat-card success">
+            <div class="stat-icon">
+                <i class="bi bi-graph-up"></i>
+            </div>
+            <div class="stat-value">$@Model.ThisMonthRevenue.ToString("N2")</div>
+            <div class="stat-label">This Month Revenue</div>
+        </div>
+    </div>
+    
+    <div class="col-md-4">
+        <div class="stat-card warning">
+            <div class="stat-icon">
+                <i class="bi bi-file-earmark-text"></i>
+            </div>
+            <div class="stat-value">@Model.ActivePaymentPlans</div>
+            <div class="stat-label">Active Payment Plans</div>
+            <div class="stat-change text-success">
+                <i class="bi bi-check"></i> @Model.CompletedPaymentPlans Completed
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Overdue Devices Alert -->
+@if (Model.OverdueDevices.Any())
+{
+    <div class="card mb-4">
+        <div class="card-header bg-danger text-white">
+            <h5 class="mb-0"><i class="bi bi-exclamation-triangle"></i> Devices with Overdue Payments</h5>
+        </div>
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-hover mb-0">
+                    <thead>
+                        <tr>
+                            <th>Customer</th>
+                            <th>Phone Model</th>
+                            <th>Amount Overdue</th>
+                            <th>Days Overdue</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var device in Model.OverdueDevices)
+                        {
+                            <tr>
+                                <td><strong>@device.CustomerName</strong></td>
+                                <td>@device.PhoneModel</td>
+                                <td><span class="text-danger fw-bold">$@device.OverdueAmount.ToString("N2")</span></td>
+                                <td><span class="badge bg-danger">@device.DaysOverdue days</span></td>
+                                <td>
+                                    @if (device.IsLocked)
+                                    {
+                                        <span class="badge bg-danger"><i class="bi bi-lock"></i> Locked</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-warning"><i class="bi bi-unlock"></i> Unlocked</span>
+                                    }
+                                </td>
+                                <td>
+                                    @if (!device.IsLocked && User.HasClaim("Permission", "ManageDevices"))
+                                    {
+                                        <form asp-action="LockDevice" method="post" class="d-inline">
+                                            <input type="hidden" name="deviceId" value="@device.DeviceId" />
+                                            <button type="submit" class="btn btn-sm btn-danger" onclick="return confirm('Lock this device?')">
+                                                <i class="bi bi-lock"></i> Lock
+                                            </button>
+                                        </form>
+                                    }
+                                    else if (device.IsLocked && User.HasClaim("Permission", "ManageDevices"))
+                                    {
+                                        <form asp-action="UnlockDevice" method="post" class="d-inline">
+                                            <input type="hidden" name="deviceId" value="@device.DeviceId" />
+                                            <button type="submit" class="btn btn-sm btn-success" onclick="return confirm('Unlock this device?')">
+                                                <i class="bi bi-unlock"></i> Unlock
+                                            </button>
+                                        </form>
+                                    }
+                                    <a asp-controller="Devices" asp-action="Details" asp-route-id="@device.DeviceId" class="btn btn-sm btn-primary">
+                                        <i class="bi bi-eye"></i> View
+                                    </a>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+}
+
+<!-- Recent Activity -->
+<div class="card">
+    <div class="card-header">
+        <h5 class="mb-0"><i class="bi bi-clock-history"></i> Recent Activity</h5>
+    </div>
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-hover mb-0">
+                <thead>
+                    <tr>
+                        <th>Time</th>
+                        <th>Device</th>
+                        <th>Event</th>
+                        <th>Details</th>
+                        <th>Type</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var activity in Model.RecentActivity)
+                    {
+                        <tr>
+                            <td>@activity.Timestamp.ToString("MMM dd, HH:mm")</td>
+                            <td>@activity.DeviceModel</td>
+                            <td>
+                                @if (activity.EventType == "Locked")
+                                {
+                                    <span class="badge bg-danger"><i class="bi bi-lock"></i> Locked</span>
+                                }
+                                else if (activity.EventType == "Unlocked")
+                                {
+                                    <span class="badge bg-success"><i class="bi bi-unlock"></i> Unlocked</span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-info">@activity.EventType</span>
+                                }
+                            </td>
+                            <td>@activity.Reason</td>
+                            <td>
+                                @if (activity.IsManual)
+                                {
+                                    <span class="badge bg-warning">Manual</span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-secondary">Auto</span>
+                                }
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

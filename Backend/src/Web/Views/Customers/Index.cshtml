@@ -1,0 +1,93 @@
+@model List<Web.Models.CustomerViewModel>
+@{
+    ViewData["Title"] = "Customers";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2>Customers</h2>
+    <a asp-action="Create" class="btn btn-primary">
+        <i class="bi bi-plus-circle"></i> Add Customer
+    </a>
+</div>
+
+<div class="card mb-4">
+    <div class="card-body">
+        <form method="get" class="row g-3">
+            <div class="col-md-4">
+                <input type="text" name="search" class="form-control" placeholder="Search by name, phone, email..." value="@ViewBag.Search" />
+            </div>
+            <div class="col-md-3">
+                <select name="status" class="form-select">
+                    <option value="">All Status</option>
+                    <option value="Active" selected="@(ViewBag.Status == "Active")">Active</option>
+                    <option value="Suspended" selected="@(ViewBag.Status == "Suspended")">Suspended</option>
+                    <option value="Blacklisted" selected="@(ViewBag.Status == "Blacklisted")">Blacklisted</option>
+                </select>
+            </div>
+            <div class="col-md-2">
+                <button type="submit" class="btn btn-secondary w-100">Filter</button>
+            </div>
+            <div class="col-md-2">
+                <a asp-action="Index" class="btn btn-outline-secondary w-100">Clear</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-hover">
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Phone</th>
+                        <th>Email</th>
+                        <th>National ID</th>
+                        <th>Status</th>
+                        <th>Devices</th>
+                        <th>Created</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var customer in Model)
+                    {
+                        <tr>
+                            <td>@customer.FullName</td>
+                            <td>@customer.PhoneNumber</td>
+                            <td>@customer.Email</td>
+                            <td>@customer.NationalId</td>
+                            <td>
+                                @if (customer.Status == "Active")
+                                {
+                                    <span class="badge bg-success">@customer.Status</span>
+                                }
+                                else if (customer.Status == "Suspended")
+                                {
+                                    <span class="badge bg-warning">@customer.Status</span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-danger">@customer.Status</span>
+                                }
+                            </td>
+                            <td>@customer.DeviceCount</td>
+                            <td>@customer.CreatedAt.ToString("MMM dd, yyyy")</td>
+                            <td>
+                                <a asp-action="Details" asp-route-id="@customer.Id" class="btn btn-sm btn-info">View</a>
+                                <a asp-action="Edit" asp-route-id="@customer.Id" class="btn btn-sm btn-warning">Edit</a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+        @if (!Model.Any())
+        {
+            <div class="text-center py-4">
+                <p class="text-muted">No customers found</p>
+            </div>
+        }
+    </div>
+</div>
